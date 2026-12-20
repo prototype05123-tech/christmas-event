@@ -47,7 +47,7 @@ public final class HuntCommands implements CommandExecutor, TabCompleter {
 
     private void gift(CommandSender sender, String[] args) {
         if (args.length == 0) {
-            say(sender, "Usage: /gift <place <common|uncommon|rare> | remove | list [page] | repair | count>",
+            say(sender, "Usage: /gift <place <common|uncommon|rare> | remove | list [page] | repair | refresh | count>",
                     NamedTextColor.YELLOW);
             return;
         }
@@ -63,7 +63,7 @@ public final class HuntCommands implements CommandExecutor, TabCompleter {
                     say(sender, "Usage: /gift place <common|uncommon|rare>", NamedTextColor.YELLOW);
                     return;
                 }
-                double half = plugin.getConfig().getDouble("gift.scale", 0.35) / 2.0;
+                double half = gifts.visualSize(tier) / 2.0;
                 Location center;
                 RayTraceResult hit = p.rayTraceBlocks(8.0);
                 if (hit != null && hit.getHitPosition() != null) {
@@ -118,7 +118,13 @@ public final class HuntCommands implements CommandExecutor, TabCompleter {
             }
             case "repair" -> {
                 say(sender, "Checking gift entities...", NamedTextColor.YELLOW);
-                gifts.repair(fixed -> say(sender, "Repair done. Recreated " + fixed + " gift(s).",
+                gifts.repair(false, fixed -> say(sender, "Repair done. Recreated " + fixed + " gift(s).",
+                        NamedTextColor.GREEN));
+            }
+            case "refresh" -> {
+                plugin.loadTiers();
+                say(sender, "Rebuilding every gift with the current config...", NamedTextColor.YELLOW);
+                gifts.repair(true, rebuilt -> say(sender, "Done. Rebuilt " + rebuilt + " gift(s).",
                         NamedTextColor.GREEN));
             }
             case "count" -> say(sender, "Gifts: " + gifts.count() + " total ("
@@ -230,7 +236,7 @@ public final class HuntCommands implements CommandExecutor, TabCompleter {
         boolean gift = cmd.getName().equalsIgnoreCase("gift");
         if (args.length == 1) {
             String[] opts = gift
-                    ? new String[]{"place", "remove", "list", "repair", "count"}
+                    ? new String[]{"place", "remove", "list", "repair", "refresh", "count"}
                     : new String[]{"setstart", "start", "stop", "status", "standings", "bypass", "reset", "reload"};
             for (String o : opts) if (o.startsWith(args[0].toLowerCase(Locale.ROOT))) out.add(o);
         } else if (args.length == 2) {

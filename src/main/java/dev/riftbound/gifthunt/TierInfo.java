@@ -14,9 +14,10 @@ public final class TierInfo {
     public final float volume;
     public final float pitch;
     public final TextColor color;
+    public final String headTexture;
 
     private TierInfo(Tier tier, String label, Material material, int points, String sound,
-                     float volume, float pitch, TextColor color) {
+                     float volume, float pitch, TextColor color, String headTexture) {
         this.tier = tier;
         this.label = label;
         this.material = material;
@@ -25,6 +26,7 @@ public final class TierInfo {
         this.volume = volume;
         this.pitch = pitch;
         this.color = color;
+        this.headTexture = headTexture;
     }
 
     public static TierInfo fromConfig(Tier t, ConfigurationSection s) {
@@ -66,8 +68,10 @@ public final class TierInfo {
         float volume = s != null ? (float) s.getDouble("volume", 1.0) : 1.0f;
         float pitch = s != null ? (float) s.getDouble("pitch", 1.0) : 1.0f;
 
+        String head = s != null ? s.getString("head-texture", "") : "";
+
         String key = t.key;
         String label = Character.toUpperCase(key.charAt(0)) + key.substring(1);
-        return new TierInfo(t, label, m, points, sound, volume, pitch, c);
+        return new TierInfo(t, label, m, points, sound, volume, pitch, c, head == null ? "" : head);
     }
 }

@@ -245,7 +245,7 @@ public final class GiftHuntPlugin extends JavaPlugin {
         if (last != null && now - last < cooldown) return;
         featherCooldown.put(p.getUniqueId(), now);
 
-        double up = getConfig().getDouble("items.feather.upward", 0.75);
+        double up = getConfig().getDouble("items.feather.upward", 1.05);
         double forward = getConfig().getDouble("items.feather.forward", 0.4);
         Vector dir = p.getLocation().getDirection().setY(0);
         Vector velocity = new Vector(0, up, 0);

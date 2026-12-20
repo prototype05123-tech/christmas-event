@@ -5,7 +5,8 @@ event:
   countdown-seconds: 10
 
 gift:
-  scale: 0.35          # visual size of a gift in blocks (map head gifts are ~0.5)
+  scale: 0.35          # size of the fallback block look (used when a tier has no head-texture)
+  head-scale: 0.5      # size multiplier for head gifts. Too big? lower it (0.35). Too small? raise it.
   hitbox-width: 0.5
   hitbox-height: 0.45
 
@@ -16,6 +17,9 @@ sounds:
 
 tiers:
   common:
+    # head-texture: paste a texture URL, a texture hash, or the 'Value' from minecraft-heads.com.
+    # Leave empty to use the colored shulker box below instead. Run /gift refresh after changing.
+    head-texture: ""
     material: LIME_SHULKER_BOX
     points: 1
     color: "#55FF55"
@@ -23,6 +27,9 @@ tiers:
     volume: 1.0
     pitch: 1.0
   uncommon:
+    # head-texture: paste a texture URL, a texture hash, or the 'Value' from minecraft-heads.com.
+    # Leave empty to use the colored shulker box below instead. Run /gift refresh after changing.
+    head-texture: ""
     material: GREEN_SHULKER_BOX
     points: 2
     color: "#00AA00"
@@ -30,6 +37,9 @@ tiers:
     volume: 1.0
     pitch: 1.2
   rare:
+    # head-texture: paste a texture URL, a texture hash, or the 'Value' from minecraft-heads.com.
+    # Leave empty to use the colored shulker box below instead. Run /gift refresh after changing.
+    head-texture: ""
     material: BLUE_SHULKER_BOX
     points: 3
     color: "#5555FF"
@@ -41,7 +51,7 @@ items:
   feather:
     slot: 5            # 1-9
     cooldown-ms: 1000
-    upward: 0.75
+    upward: 1.05       # launch speed: 0.75 is about 3 blocks, 1.05 about 6 blocks, 1.2 about 8 blocks
     forward: 0.4
   visibility:
     slot: 9            # 1-9

@@ -1,7 +1,10 @@
 package dev.riftbound.gifthunt;
 
 import org.bukkit.Bukkit;
+import com.destroystokyo.paper.profile.PlayerProfile;
+import com.destroystokyo.paper.profile.ProfileProperty;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
@@ -11,6 +14,7 @@ import org.bukkit.entity.Interaction;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.util.Transformation;
 import org.joml.AxisAngle4f;
@@ -18,6 +22,8 @@ import org.joml.Vector3f;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -233,7 +239,8 @@ public final class GiftManager {
         w.getChunkAt(at);
 
         TierInfo info = plugin.tier(g.tier);
-        float scale = (float) plugin.getConfig().getDouble("gift.scale", 0.35);
+        ItemStack shown = giftItem(info);
+        float scale = (float) visualSize(g.tier);
         float boxWidth = (float) plugin.getConfig().getDouble("gift.hitbox-width", 0.5);
         float boxHeight = (float) plugin.getConfig().getDouble("gift.hitbox-height", 0.45);
 
@@ -241,7 +248,7 @@ public final class GiftManager {
                 (float) (ThreadLocalRandom.current().nextDouble() * 360.0), 0f);
 
         ItemDisplay display = w.spawn(base, ItemDisplay.class, e -> {
-            e.setItemStack(new ItemStack(info.material));
+            e.setItemStack(shown);
             e.setTransformation(new Transformation(
                     new Vector3f(), new AxisAngle4f(), new Vector3f(scale, scale, scale), new AxisAngle4f()));
             e.setPersistent(true);
@@ -264,6 +271,47 @@ public final class GiftManager {
         dirty = true;
     }
 
+    /** Rough size of a gift in blocks. Heads and the fallback blocks have separate scales in config.yml. */
+    public double visualSize(Tier tier) {
+        boolean head = !plugin.tier(tier).headTexture.isBlank();
+        return head
+                ? plugin.getConfig().getDouble("gift.head-scale", 0.5)
+                : plugin.getConfig().getDouble("gift.scale", 0.35);
+    }
+
+    /** A player head with the tier's texture, or the fallback block when no texture is set. */
+    private ItemStack giftItem(TierInfo info) {
+        String tex = info.headTexture == null ? "" : info.headTexture.trim();
+        if (tex.isEmpty()) return new ItemStack(info.material);
+        String value = toTextureValue(tex);
+        try {
+            ItemStack head = new ItemStack(Material.PLAYER_HEAD);
+            SkullMeta meta = (SkullMeta) head.getItemMeta();
+            PlayerProfile profile = Bukkit.createProfile(
+                    UUID.nameUUIDFromBytes(value.getBytes(StandardCharsets.UTF_8)), null);
+            profile.setProperty(new ProfileProperty("textures", value));
+            meta.setPlayerProfile(profile);
+            head.setItemMeta(meta);
+            return head;
+        } catch (RuntimeException ex) {
+            plugin.getLogger().warning("Bad head-texture for tier " + info.tier.key + ": " + ex.getMessage());
+            return new ItemStack(info.material);
+        }
+    }
+
+    /** Accepts a texture URL, a bare texture hash, or the ready-made base64 "Value" from minecraft-heads.com. */
+    private String toTextureValue(String s) {
+        String url = null;
+        if (s.startsWith("http")) {
+            url = s;
+        } else if (s.matches("[0-9a-fA-F]{30,70}")) {
+            url = "http://textures.minecraft.net/texture/" + s;
+        }
+        if (url == null) return s;
+        String json = "{\"textures\":{\"SKIN\":{\"url\":\"" + url + "\"}}}";
+        return Base64.getEncoder().encodeToString(json.getBytes(StandardCharsets.UTF_8));
+    }
+
     public void removeEntities(Gift g) {
         for (UUID u : new UUID[]{g.display, g.hitbox}) {
             if (u == null) continue;
@@ -281,8 +329,11 @@ public final class GiftManager {
         dirty = true;
     }
 
-    /** Recreates any gift whose display or hitbox is missing. Loads chunks first, checks a second later. */
-    public void repair(IntConsumer done) {
+    /**
+     * Recreates gifts whose display or hitbox is missing. With force, every gift is rebuilt
+     * (used to apply a new look). Loads chunks first, then works a second later.
+     */
+    public void repair(boolean force, IntConsumer done) {
         List<int[]> tickets = new ArrayList<>();
         List<World> ticketWorlds = new ArrayList<>();
         for (Gift g : gifts.values()) {
@@ -299,7 +350,7 @@ public final class GiftManager {
             int fixed = 0;
             for (Gift g : gifts.values()) {
                 if (g.location() == null) continue;
-                if (!alive(g.display) || !alive(g.hitbox)) {
+                if (force || !alive(g.display) || !alive(g.hitbox)) {
                     removeEntities(g);
                     spawnEntities(g);
                     fixed++;
