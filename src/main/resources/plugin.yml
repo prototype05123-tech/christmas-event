@@ -1,0 +1,20 @@
+name: GiftHunt
+version: 1.0.0
+main: dev.riftbound.gifthunt.GiftHuntPlugin
+api-version: '1.21'
+author: Riftbound
+description: Christmas gift hunt event for RIFTBOUND SMP
+commands:
+  gift:
+    description: Place, remove and list hidden gifts
+    usage: /gift <place|remove|list|repair|count>
+    permission: gifthunt.admin
+  event:
+    description: Control the Christmas gift hunt
+    usage: /event <setstart|start|stop|status|standings|bypass|reset>
+    aliases: [xmas, gifthunt]
+    permission: gifthunt.admin
+permissions:
+  gifthunt.admin:
+    description: Staff access to the gift hunt (also bypasses the lockdown)
+    default: op

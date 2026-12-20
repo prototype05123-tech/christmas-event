@@ -1,0 +1,53 @@
+# GiftHunt configuration. Sounds are Minecraft sound keys, test them with:
+#   /playsound minecraft:block.note_block.chime master @s
+event:
+  default-minutes: 90
+  countdown-seconds: 10
+
+gift:
+  scale: 0.35          # visual size of a gift in blocks (map head gifts are ~0.5)
+  hitbox-width: 0.5
+  hitbox-height: 0.45
+
+sounds:
+  claim: "minecraft:entity.item.pickup"   # layered under the tier sound
+  claim-volume: 1.0
+  claim-pitch: 1.0
+
+tiers:
+  common:
+    material: LIME_SHULKER_BOX
+    points: 1
+    color: "#55FF55"
+    sound: "minecraft:block.note_block.bell"
+    volume: 1.0
+    pitch: 1.0
+  uncommon:
+    material: GREEN_SHULKER_BOX
+    points: 2
+    color: "#00AA00"
+    sound: "minecraft:block.note_block.chime"
+    volume: 1.0
+    pitch: 1.2
+  rare:
+    material: BLUE_SHULKER_BOX
+    points: 3
+    color: "#5555FF"
+    sound: "minecraft:entity.firework_rocket.twinkle"
+    volume: 1.0
+    pitch: 1.0
+
+items:
+  feather:
+    slot: 5            # 1-9
+    cooldown-ms: 1000
+    upward: 0.75
+    forward: 0.4
+  visibility:
+    slot: 9            # 1-9
+    cooldown-ms: 5000
+    shown-material: LIME_CONCRETE
+    hidden-material: RED_CONCRETE
+
+lockdown:
+  block-mob-spawns: true
