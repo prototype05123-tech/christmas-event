@@ -47,7 +47,7 @@ public final class HuntCommands implements CommandExecutor, TabCompleter {
 
     private void gift(CommandSender sender, String[] args) {
         if (args.length == 0) {
-            say(sender, "Usage: /gift <place <common|uncommon|rare> | remove | list [page] | repair | refresh | count>",
+            say(sender, "Usage: /gift <place <common|rare|legendary> | remove | list [page] | repair | refresh | count>",
                     NamedTextColor.YELLOW);
             return;
         }
@@ -60,7 +60,7 @@ public final class HuntCommands implements CommandExecutor, TabCompleter {
                 }
                 Tier tier = args.length > 1 ? Tier.fromString(args[1]) : null;
                 if (tier == null) {
-                    say(sender, "Usage: /gift place <common|uncommon|rare>", NamedTextColor.YELLOW);
+                    say(sender, "Usage: /gift place <common|rare|legendary>", NamedTextColor.YELLOW);
                     return;
                 }
                 double half = gifts.visualSize(tier) / 2.0;
@@ -129,8 +129,8 @@ public final class HuntCommands implements CommandExecutor, TabCompleter {
             }
             case "count" -> say(sender, "Gifts: " + gifts.count() + " total ("
                     + gifts.count(Tier.COMMON) + " common, "
-                    + gifts.count(Tier.UNCOMMON) + " uncommon, "
-                    + gifts.count(Tier.RARE) + " rare)", NamedTextColor.GREEN);
+                    + gifts.count(Tier.RARE) + " rare, "
+                    + gifts.count(Tier.LEGENDARY) + " legendary)", NamedTextColor.GREEN);
             default -> say(sender, "Unknown subcommand. Try /gift for usage.", NamedTextColor.RED);
         }
     }

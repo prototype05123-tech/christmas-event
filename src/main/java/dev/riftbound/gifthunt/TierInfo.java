@@ -35,15 +35,15 @@ public final class TierInfo {
         String defSound;
         int defPoints;
         switch (t) {
-            case UNCOMMON -> {
-                defMat = "GREEN_SHULKER_BOX";
-                defColor = "#00AA00";
-                defSound = "minecraft:block.note_block.chime";
-                defPoints = 2;
-            }
             case RARE -> {
                 defMat = "BLUE_SHULKER_BOX";
                 defColor = "#5555FF";
+                defSound = "minecraft:block.note_block.chime";
+                defPoints = 2;
+            }
+            case LEGENDARY -> {
+                defMat = "RED_SHULKER_BOX";
+                defColor = "#FF5555";
                 defSound = "minecraft:entity.firework_rocket.twinkle";
                 defPoints = 3;
             }

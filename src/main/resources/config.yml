@@ -15,34 +15,30 @@ sounds:
   claim-volume: 1.0
   claim-pitch: 1.0
 
+# head-texture: paste a texture URL, a texture hash, or the 'Value' from minecraft-heads.com.
+# Leave it empty to use the colored shulker box (material) instead. Run /gift refresh after changing.
 tiers:
   common:
-    # head-texture: paste a texture URL, a texture hash, or the 'Value' from minecraft-heads.com.
-    # Leave empty to use the colored shulker box below instead. Run /gift refresh after changing.
-    head-texture: ""
+    head-texture: ""   # green present
     material: LIME_SHULKER_BOX
     points: 1
     color: "#55FF55"
     sound: "minecraft:block.note_block.bell"
     volume: 1.0
     pitch: 1.0
-  uncommon:
-    # head-texture: paste a texture URL, a texture hash, or the 'Value' from minecraft-heads.com.
-    # Leave empty to use the colored shulker box below instead. Run /gift refresh after changing.
-    head-texture: ""
-    material: GREEN_SHULKER_BOX
+  rare:
+    head-texture: ""   # blue present
+    material: BLUE_SHULKER_BOX
     points: 2
-    color: "#00AA00"
+    color: "#5555FF"
     sound: "minecraft:block.note_block.chime"
     volume: 1.0
     pitch: 1.2
-  rare:
-    # head-texture: paste a texture URL, a texture hash, or the 'Value' from minecraft-heads.com.
-    # Leave empty to use the colored shulker box below instead. Run /gift refresh after changing.
-    head-texture: ""
-    material: BLUE_SHULKER_BOX
+  legendary:
+    head-texture: ""   # red present
+    material: RED_SHULKER_BOX
     points: 3
-    color: "#5555FF"
+    color: "#FF5555"
     sound: "minecraft:entity.firework_rocket.twinkle"
     volume: 1.0
     pitch: 1.0

@@ -2,8 +2,8 @@ package dev.riftbound.gifthunt;
 
 public enum Tier {
     COMMON("common"),
-    UNCOMMON("uncommon"),
-    RARE("rare");
+    RARE("rare"),
+    LEGENDARY("legendary");
 
     public final String key;
 
